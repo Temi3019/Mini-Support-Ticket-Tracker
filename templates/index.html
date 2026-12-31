@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mini Support Ticket Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 40px;
+        }
+
+        h1 {
+            color: #243b53;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #243b53;
+            color: white;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .open {
+            color: #d97706;
+        }
+
+        .resolved {
+            color: #15803d;
+        }
+
+        .pending {
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Mini Support Ticket Tracker</h1>
+
+    <p>Welcome to our customer support dashboard.</p>
+
+    <h2>Support Tickets</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Ticket ID</th>
+                <th>Customer</th>
+                <th>Issue</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for ticket in tickets %}
+            <tr>
+                <td>{{ ticket.id }}</td>
+                <td>{{ ticket.customer }}</td>
+                <td>{{ ticket.issue }}</td>
+
+                <td class="status {{ ticket.status | lower }}">
+                    {{ ticket.status }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
